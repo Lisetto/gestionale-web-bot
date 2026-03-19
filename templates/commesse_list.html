@@ -1,0 +1,7 @@
+<h1>Commesse</h1>
+<a href="/commesse/new">Nuova</a>
+<ul>
+{% for c in commesse %}
+<li>{{c.id}} - {{c.testo}}</li>
+{% endfor %}
+</ul>

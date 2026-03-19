@@ -1,0 +1,17 @@
+COMMESSE IN GRASSETTO
+
+TOGLIERE STATO "ATTESA"
+
+VALUTARE PRIORITA' (TOLGLIERE MEDIA)
+
+CAMBIA MIO NOME IN ALESSANDRO
+
+vedere l'avanzamento della commessa
+
+simbolo allegato dopo il nome della commessa
+
+cambia descrizione commessa con titolo commessa
+
+aggiungi pulsante report che fa scaricare file cvs agli admin
+
+possibilità all'operatore di chiudere il proprio avanzamento
