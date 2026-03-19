@@ -1,3 +1,54 @@
-<h1>Dashboard</h1>
-<p>Commesse: {{ commesse|length }}</p>
-<a href="/commesse">Vai alle commesse</a>
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h2>Dashboard</h2>
+        <p class="muted">Controllo rapido delle attività</p>
+    </div>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-label">Totale</div>
+        <div class="stat-value">{{ commesse|length }}</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Aperte</div>
+        <div class="stat-value">
+            {{ commesse|selectattr("stato", "equalto", "aperta")|list|length }}
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Azioni</div>
+        <a href="/commesse/new" class="btn btn-primary btn-block">
+            Nuova commessa
+        </a>
+    </div>
+
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h3>Ultime attività</h3>
+    </div>
+
+    {% if commesse %}
+    <ul class="clean-list">
+        {% for c in commesse[-5:]|reverse %}
+        <li class="list-item">
+            <strong>#{{c.id}}</strong> — {{c.testo}}
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <div class="empty-state">
+        <p>Nessuna attività recente</p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
