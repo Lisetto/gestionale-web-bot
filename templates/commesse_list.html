@@ -1,7 +1,45 @@
-<h1>Commesse</h1>
-<a href="/commesse/new">Nuova</a>
-<ul>
-{% for c in commesse %}
-<li>{{c.id}} - {{c.testo}}</li>
-{% endfor %}
-</ul>
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h2>Commesse</h2>
+        <p class="muted">Gestione completa delle attività</p>
+    </div>
+    <a href="/commesse/new" class="btn btn-primary">+ Nuova</a>
+</div>
+
+<div class="card">
+    {% if commesse %}
+    <div class="table-wrap">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Descrizione</th>
+                    <th>Stato</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in commesse %}
+                <tr onclick="location.href='/commesse/{{c.id}}'" style="cursor:pointer">
+                    <td>#{{c.id}}</td>
+                    <td>{{c.testo}}</td>
+                    <td>
+                        <span class="badge badge-open">
+                            {{c.stato if c.stato else "aperta"}}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>Nessuna commessa trovata.</p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
